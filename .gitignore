@@ -9,7 +9,7 @@ server.js
 # Local secrets & runtime state (NEVER commit .env or runtime data)
 .env*
 !.env.example
-data/
+/data/
 
 # Editor, OS, and agent scratch folders
 .DS_Store
