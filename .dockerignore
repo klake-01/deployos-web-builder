@@ -7,7 +7,7 @@ server.js
 .env
 .env.local
 .env.*.local
-data/
+/data/
 
 # Git, IDE, and test artifacts
 .git

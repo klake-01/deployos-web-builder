@@ -70,7 +70,7 @@ test('Docker environment files (Dockerfile, docker-compose.yml, .dockerignore, P
   const dockerignore = fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8');
   assert.match(dockerignore, /^node_modules$/m);
   assert.match(dockerignore, /^\.env$/m);
-  assert.match(dockerignore, /^data\/$/m);
+  assert.match(dockerignore, /^\/?data\/$/m);
 
   const compose = fs.readFileSync(path.join(ROOT, 'docker-compose.yml'), 'utf8');
   assert.match(compose, /^\s*app:/m);
