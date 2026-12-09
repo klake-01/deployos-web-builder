@@ -1,0 +1,158 @@
+{
+  "tool": "api_discovery",
+  "endpoints": [
+    {
+      "Method": "GET",
+      "Path": "*",
+      "File": "server.ts",
+      "Validation": "NO",
+      "Auth check": "none found",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "GET",
+      "Path": "/health",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "POST",
+      "Path": "/whitelist",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "GET",
+      "Path": "/admin/status",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "POST",
+      "Path": "/admin/setup",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "POST",
+      "Path": "/admin/login",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "POST",
+      "Path": "/admin/logout",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "GET",
+      "Path": "/admin/me",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "POST",
+      "Path": "/admin/password",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "GET",
+      "Path": "/admin/dashboard",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "GET",
+      "Path": "/admin/clients",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "PATCH",
+      "Path": "/admin/clients/:id",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "DELETE",
+      "Path": "/admin/clients/:id",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "GET",
+      "Path": "/admin/webhook",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "PUT",
+      "Path": "/admin/webhook",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "POST",
+      "Path": "/admin/webhook/test",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    },
+    {
+      "Method": "POST",
+      "Path": "/admin/clients/:id/email",
+      "File": "src/server/api.ts",
+      "Validation": "yes",
+      "Auth check": "yes",
+      "Rate limit": "NO",
+      "Risk": ""
+    }
+  ]
+}

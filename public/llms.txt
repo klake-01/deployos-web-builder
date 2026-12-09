@@ -1,0 +1,59 @@
+# DeployOS
+
+> DeployOS is a simple, self-hosted, AI-native deployment and monitoring platform created by Yassine CHOURAICHI (https://www.yassinechouraichi.com). It unifies a 16-view Web Control Plane, a 3.86 MiB native Windows Desktop app (Tauri v2 + Rust), and a 16-tool Zod-validated MCP server with two-step SHA-256 human confirmation on a single Linux VPS with zero open inbound ports.
+
+DeployOS runs an 11-service hardened Docker architecture (socketless Traefik v3.6, Cloudflare Tunnel ingress, Prometheus, Loki, CrowdSec WAF, PostgreSQL 16, and Redis 7) inside a ~1.6 vCPU / ~1.5 GB RAM baseline budget so solo builders, indie SaaS founders, and small engineering teams can ship zero-downtime blue-green releases on a $10-$20/month VPS.
+
+## Key Platform Facts
+
+- **3 Unified Interfaces**: Web (16 views), Windows Desktop (12 views), MCP Server & CLI
+- **16 MCP AI Tools**: Zod validated across 4 groups with SHA-256 human confirmation
+- **11 Docker Services**: Socketless Traefik, Cloudflare Tunnel & ~1.6 vCPU observability
+- **20 Postgres Tables**: + 12 JSONB collections & 5 managed user database engines
+- **Canonical Website**: https://deployos.yassinechouraichi.com/
+- **Creator**: [Yassine CHOURAICHI](https://www.yassinechouraichi.com) (Creator & Principal Engineer, DeployOS)
+
+## Documentation: Getting Started
+
+- [Overview & Positioning](https://deployos.yassinechouraichi.com/docs/overview-positioning): Why DeployOS exists, who it is built for, and how it trades operational bloat for predictability on a single $10 to $20 VPS.
+- [3 Step Quickstart](https://deployos.yassinechouraichi.com/docs/quickstart): Go from a fresh Ubuntu or Debian VPS to a hardened, zero open port DeployOS stack connected to Claude Code in under five minutes.
+- [Architecture Overview](https://deployos.yassinechouraichi.com/docs/architecture-overview): How the Express 4 control plane, PostgreSQL 16 state store, socketless Traefik v3.6 proxy, and observability stack fit together.
+
+## Documentation: Interfaces
+
+- [Web Control Plane (16 Views)](https://deployos.yassinechouraichi.com/docs/web-control-plane): A fast React 19 + Vite + Tailwind web interface covering deployments, managed databases, logs, metrics, and MCP approvals.
+- [Windows Desktop (Tauri v2)](https://deployos.yassinechouraichi.com/docs/windows-desktop): A 3.86 MiB native Rust + Tauri v2 control center with OS Credential Manager security and SQLite WAL offline caching.
+- [Real Time SSE Sync](https://deployos.yassinechouraichi.com/docs/realtime-sse-sync): Unified 3 second telemetry and event streaming keeping Web, Windows Desktop, and MCP approval queues in lockstep.
+
+## Documentation: AI Native Operations
+
+- [MCP Server Setup (/mcp)](https://deployos.yassinechouraichi.com/docs/mcp-server-setup): Configure DeployOS Streamable HTTP /mcp or the stdio bridge for Claude Code, Codex, and custom LLM workflows.
+- [Complete 16 Tool Reference](https://deployos.yassinechouraichi.com/docs/mcp-16-tool-reference): All 16 Zod validated MCP tools organized across Shared, Deploy, Database, and Env/Ops with scopes, risk levels, and confirmation rules.
+- [Two Step SHA-256 Safety Protocol](https://deployos.yassinechouraichi.com/docs/sha256-safety-protocol): How mcp_confirmations binds high risk AI tool payloads with SHA-256 digests and a 10 minute TTL before execution.
+
+## Documentation: Core Engine
+
+- [Zero Downtime Deployments](https://deployos.yassinechouraichi.com/docs/zero-downtime-deployments): Walk through the 6 state deployment pipeline from QUEUED to SUCCESS with guaranteed live traffic isolation on build failures.
+- [Blue Green Rollbacks](https://deployos.yassinechouraichi.com/docs/blue-green-rollbacks): Instant traffic reversal backed by atomic YAML route swapping and a local cache of the last 3 healthy images.
+- [GitHub Webhooks](https://deployos.yassinechouraichi.com/docs/github-webhooks): HMAC-SHA256 verified push triggers with branch filtering, delivery logs, and replay protection.
+
+## Documentation: Platform & Security
+
+- [Defense in Depth Security](https://deployos.yassinechouraichi.com/docs/defense-in-depth): All 6 security layers protecting credentials, multi tenant boundaries, edge routing, and container isolation.
+- [PostgreSQL Schema (20 Tables)](https://deployos.yassinechouraichi.com/docs/postgresql-schema): Relational data model covering 20 PostgreSQL 16 tables, 12 JSONB collections in records, and 5 managed user database engines.
+- [11 Service Docker Stack & Budgets](https://deployos.yassinechouraichi.com/docs/docker-stack-budgets): Exact CPU and RAM budgets across all 11 containers so full stack observability fits comfortably inside ~1.6 vCPU and 1.5 GB RAM.
+- [Disaster Recovery & Upgrades](https://deployos.yassinechouraichi.com/docs/disaster-recovery): Backing up the AES-256-GCM master key, PostgreSQL dumps, and performing safe zero surprise control plane upgrades.
+
+## Engineering Blog
+
+- [DeployOS Engineering Blog Index](https://deployos.yassinechouraichi.com/blog): Deep dives into MCP safety protocols, zero-open-port VPS networking, Tauri v2 desktop architecture, and observability budgeting.
+- [Designing a Safe 16 Tool MCP Server with SHA-256 Two Step Confirmation](https://deployos.yassinechouraichi.com/blog/safe-16-tool-mcp-server-sha256-two-step-confirmation): Why AI coding agents should never hold raw SSH keys, and how DeployOS binds mutating MCP payloads with SHA-256 digests, a 10 minute TTL, and append only audit_logs.
+- [Zero Open Inbound Ports: Socketless Traefik v3.6 + Cloudflare Tunnel](https://deployos.yassinechouraichi.com/blog/zero-open-inbound-ports-socketless-traefik-cloudflare-tunnel): How DeployOS eliminates exposed VPS ports, removes Docker socket mounts from the reverse proxy, and swaps production routes atomically via read only YAML files.
+- [Why We Built a 3.86 MiB Native Windows Control Center with Tauri v2 and Rust](https://deployos.yassinechouraichi.com/blog/native-windows-control-center-tauri-v2-rust): Storing dpos_ tokens exclusively in Windows Credential Manager, caching topology in SQLite WAL with zero secrets on disk, and syncing live telemetry over 3 second SSE.
+- [Full Stack Observability on a $10 VPS: Resource Budgeting Prometheus, Loki, and CrowdSec](https://deployos.yassinechouraichi.com/blog/full-stack-observability-10-dollar-vps-resource-budgeting): How DeployOS fits 11 production Docker services, including Prometheus, Loki, Alloy, cAdvisor, Blackbox, and CrowdSec, inside ~1.6 vCPU and 1.5 GB RAM.
+
+## Optional
+
+- [Complete Technical Corpus (llms-full.txt)](https://deployos.yassinechouraichi.com/llms-full.txt): Full compiled Markdown reference containing all 16 DeployOS documentation guides, all 16 MCP tool schemas, 11 Docker service resource budgets, and all 4 engineering articles.
+- [XML Sitemap](https://deployos.yassinechouraichi.com/sitemap.xml): Canonical URL index for search and AI crawlers.
+- [Yassine CHOURAICHI Portfolio](https://www.yassinechouraichi.com): Creator engineering portfolio and architecture case studies.

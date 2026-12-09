@@ -1,0 +1,377 @@
+[
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\full-stack-observability-10-dollar-vps-resource-budgeting\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/blog/full-stack-observability-10-dollar-vps-resource-budgeting",
+    "title": "Full Stack Observability on a $10 VPS: Resource | DeployOS",
+    "description": "How DeployOS fits 11 production Docker services, including Prometheus, Loki, Alloy, cAdvisor, Blackbox, and CrowdSec, inside ~1.6 vCPU and 1.5 GB RAM.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/blog/full-stack-observability-10-dollar-vps-resource-budgeting"
+    ],
+    "h1_count": 1,
+    "h1": "Full Stack Observability on a $10 VPS: Resource Budgeting Prometheus, Loki, and CrowdSec",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "BlogPosting"
+    ],
+    "internal_links": 8,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/blog",
+    "title": "Engineering Blog | DeployOS Architecture & AI Ops",
+    "description": "Engineering deep dives by Yassine CHOURAICHI on MCP safety protocols, socketless Traefik + Cloudflare Tunnel, Tauri v2 desktop, and $10 VPS observability.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/blog"
+    ],
+    "h1_count": 1,
+    "h1": "DeployOS Engineering Blog",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "internal_links": 8,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\native-windows-control-center-tauri-v2-rust\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/blog/native-windows-control-center-tauri-v2-rust",
+    "title": "Why We Built a 3.86 MiB Native Windows Control | DeployOS",
+    "description": "Storing dpos_ tokens exclusively in Windows Credential Manager, caching topology in SQLite WAL with zero secrets on disk, and syncing live telemetry over 3...",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/blog/native-windows-control-center-tauri-v2-rust"
+    ],
+    "h1_count": 1,
+    "h1": "Why We Built a 3.86 MiB Native Windows Control Center with Tauri v2 and Rust",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "BlogPosting"
+    ],
+    "internal_links": 8,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\safe-16-tool-mcp-server-sha256-two-step-confirmation\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/blog/safe-16-tool-mcp-server-sha256-two-step-confirmation",
+    "title": "Designing a Safe 16 Tool MCP Server with SHA-256 | DeployOS",
+    "description": "Why AI coding agents should never hold raw SSH keys, and how DeployOS binds mutating MCP payloads with SHA-256 digests, a 10 minute TTL, and append only...",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/blog/safe-16-tool-mcp-server-sha256-two-step-confirmation"
+    ],
+    "h1_count": 1,
+    "h1": "Designing a Safe 16 Tool MCP Server with SHA-256 Two Step Confirmation",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "BlogPosting"
+    ],
+    "internal_links": 8,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\zero-open-inbound-ports-socketless-traefik-cloudflare-tunnel\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/blog/zero-open-inbound-ports-socketless-traefik-cloudflare-tunnel",
+    "title": "Zero Open Inbound Ports: Socketless Traefik v3.6 + | DeployOS",
+    "description": "How DeployOS eliminates exposed VPS ports, removes Docker socket mounts from the reverse proxy, and swaps production routes atomically via read only YAML files.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/blog/zero-open-inbound-ports-socketless-traefik-cloudflare-tunnel"
+    ],
+    "h1_count": 1,
+    "h1": "Zero Open Inbound Ports: Socketless Traefik v3.6 + Cloudflare Tunnel",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "BlogPosting"
+    ],
+    "internal_links": 8,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\architecture-overview\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/architecture-overview",
+    "title": "Architecture Overview | DeployOS Docs",
+    "description": "How the Express 4 control plane, PostgreSQL 16 state store, socketless Traefik v3.6 proxy, and observability stack fit together.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/architecture-overview"
+    ],
+    "h1_count": 1,
+    "h1": "Architecture Overview",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\blue-green-rollbacks\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/blue-green-rollbacks",
+    "title": "Blue Green Rollbacks | DeployOS Docs",
+    "description": "Instant traffic reversal backed by atomic YAML route swapping and a local cache of the last 3 healthy images.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/blue-green-rollbacks"
+    ],
+    "h1_count": 1,
+    "h1": "Blue Green Rollbacks",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\defense-in-depth\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/defense-in-depth",
+    "title": "Defense in Depth Security | DeployOS Docs",
+    "description": "All 6 security layers protecting credentials, multi tenant boundaries, edge routing, and container isolation.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/defense-in-depth"
+    ],
+    "h1_count": 1,
+    "h1": "Defense in Depth Security",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\disaster-recovery\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/disaster-recovery",
+    "title": "Disaster Recovery & Upgrades | DeployOS Docs",
+    "description": "Backing up the AES-256-GCM master key, PostgreSQL dumps, and performing safe zero surprise control plane upgrades.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/disaster-recovery"
+    ],
+    "h1_count": 1,
+    "h1": "Disaster Recovery & Upgrades",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\docker-stack-budgets\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/docker-stack-budgets",
+    "title": "11 Service Docker Stack & Budgets | DeployOS Docs",
+    "description": "Exact CPU and RAM budgets across all 11 containers so full stack observability fits comfortably inside ~1.6 vCPU and 1.5 GB RAM.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/docker-stack-budgets"
+    ],
+    "h1_count": 1,
+    "h1": "11 Service Docker Stack & Budgets",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\github-webhooks\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/github-webhooks",
+    "title": "GitHub Webhooks | DeployOS Docs",
+    "description": "HMAC-SHA256 verified push triggers with branch filtering, delivery logs, and replay protection.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/github-webhooks"
+    ],
+    "h1_count": 1,
+    "h1": "GitHub Webhooks",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\mcp-16-tool-reference\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/mcp-16-tool-reference",
+    "title": "Complete 16 Tool Reference | DeployOS Docs",
+    "description": "All 16 Zod validated MCP tools organized across Shared, Deploy, Database, and Env/Ops with scopes, risk levels, and confirmation rules.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/mcp-16-tool-reference"
+    ],
+    "h1_count": 1,
+    "h1": "Complete 16 Tool Reference",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\mcp-server-setup\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/mcp-server-setup",
+    "title": "MCP Server Setup (/mcp) | DeployOS Docs",
+    "description": "Configure DeployOS Streamable HTTP /mcp or the stdio bridge for Claude Code, Codex, and custom LLM workflows.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/mcp-server-setup"
+    ],
+    "h1_count": 1,
+    "h1": "MCP Server Setup (/mcp)",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\overview-positioning\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/overview-positioning",
+    "title": "Overview & Positioning | DeployOS Docs",
+    "description": "Why DeployOS exists, who it is built for, and how it trades operational bloat for predictability on a single $10 to $20 VPS.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/overview-positioning"
+    ],
+    "h1_count": 1,
+    "h1": "Overview & Positioning",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\postgresql-schema\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/postgresql-schema",
+    "title": "PostgreSQL Schema (20 Tables) | DeployOS Docs",
+    "description": "Relational data model covering 20 PostgreSQL 16 tables, 12 JSONB collections in records, and 5 managed user database engines.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/postgresql-schema"
+    ],
+    "h1_count": 1,
+    "h1": "PostgreSQL Schema (20 Tables)",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\quickstart\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/quickstart",
+    "title": "3 Step Quickstart | DeployOS Docs",
+    "description": "Go from a fresh Ubuntu or Debian VPS to a hardened, zero open port DeployOS stack connected to Claude Code in under five minutes.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/quickstart"
+    ],
+    "h1_count": 1,
+    "h1": "3 Step Quickstart",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\realtime-sse-sync\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/realtime-sse-sync",
+    "title": "Real Time SSE Sync | DeployOS Docs",
+    "description": "Unified 3 second telemetry and event streaming keeping Web, Windows Desktop, and MCP approval queues in lockstep.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/realtime-sse-sync"
+    ],
+    "h1_count": 1,
+    "h1": "Real Time SSE Sync",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\sha256-safety-protocol\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/sha256-safety-protocol",
+    "title": "Two Step SHA-256 Safety Protocol | DeployOS Docs",
+    "description": "How mcp_confirmations binds high risk AI tool payloads with SHA-256 digests and a 10 minute TTL before execution.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/sha256-safety-protocol"
+    ],
+    "h1_count": 1,
+    "h1": "Two Step SHA-256 Safety Protocol",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\web-control-plane\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/web-control-plane",
+    "title": "Web Control Plane (16 Views) | DeployOS Docs",
+    "description": "A fast React 19 + Vite + Tailwind web interface covering deployments, managed databases, logs, metrics, and MCP approvals.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/web-control-plane"
+    ],
+    "h1_count": 1,
+    "h1": "Web Control Plane (16 Views)",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\windows-desktop\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/windows-desktop",
+    "title": "Windows Desktop (Tauri v2) | DeployOS Docs",
+    "description": "A 3.86 MiB native Rust + Tauri v2 control center with OS Credential Manager security and SQLite WAL offline caching.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/windows-desktop"
+    ],
+    "h1_count": 1,
+    "h1": "Windows Desktop (Tauri v2)",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\zero-downtime-deployments\\index.html",
+    "url": "https://deployos.yassinechouraichi.com/docs/zero-downtime-deployments",
+    "title": "Zero Downtime Deployments | DeployOS Docs",
+    "description": "Walk through the 6 state deployment pipeline from QUEUED to SUCCESS with guaranteed live traffic isolation on build failures.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/docs/zero-downtime-deployments"
+    ],
+    "h1_count": 1,
+    "h1": "Zero Downtime Deployments",
+    "jsonld_types": [
+      "BreadcrumbList",
+      "TechArticle"
+    ],
+    "internal_links": 21,
+    "issues": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\index.html",
+    "url": "https://deployos.yassinechouraichi.com",
+    "title": "DeployOS | Self Hosted AI Native Deployment Platform",
+    "description": "Self hosted, AI native deployment and monitoring platform by Yassine CHOURAICHI. Ship apps on your VPS via Web, Windows Desktop, and a 16 tool MCP server.",
+    "canonical": [
+      "https://deployos.yassinechouraichi.com/"
+    ],
+    "h1_count": 1,
+    "h1": "Simple, Self Hosted, AI Native Deployment and Monitoring",
+    "jsonld_types": [
+      "Organization",
+      "WebSite",
+      "SoftwareApplication"
+    ],
+    "internal_links": 15,
+    "issues": []
+  }
+]

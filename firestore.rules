@@ -1,0 +1,241 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Reusable Security Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerEmail() {
+      return isVerifiedUser() && request.auth.token.email == 'mohammedthami06@gmail.com';
+    }
+
+    function isAdmin() {
+      return isOwnerEmail() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprint: WhitelistClient
+    function isValidRole(role) {
+      return role in [
+        'Solo Builder',
+        'Indie Founder',
+        'Engineering Lead',
+        'Agency / Studio',
+        'Platform Engineer'
+      ];
+    }
+
+    function isValidUseCase(useCase) {
+      return useCase in [
+        'Single VPS Production Apps',
+        'AI Agent Assisted Deployments',
+        'Client Apps & Managed Databases',
+        'Monitoring & Zero Downtime Rollouts'
+      ];
+    }
+
+    function isValidServerSetup(setup) {
+      return setup in [
+        'Linux VPS ($10 to $20/mo)',
+        'Dedicated Bare Metal Server',
+        'Multiple Client Servers',
+        'Evaluating Setup First'
+      ];
+    }
+
+    function isValidAiAgents(agents) {
+      return agents is list &&
+        agents.size() >= 1 &&
+        agents.size() <= 5 &&
+        agents[0] is string &&
+        agents.hasOnly([
+          'Claude Code',
+          'OpenAI Codex',
+          'Cursor',
+          'Custom MCP Client',
+          'Not using AI agents yet'
+        ]);
+    }
+
+    function isValidStatus(status) {
+      return status in ['pending', 'approved', 'waitlisted', 'archived'];
+    }
+
+    function isValidSource(source) {
+      return source in ['landing_inline', 'modal_dialog', 'admin_manual'];
+    }
+
+    function isValidWhitelistClient(data) {
+      return data.keys().hasAll([
+          'fullName',
+          'email',
+          'company',
+          'role',
+          'useCase',
+          'serverSetup',
+          'aiAgents',
+          'notes',
+          'status',
+          'adminNotes',
+          'source',
+          'submittedAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'fullName',
+          'email',
+          'company',
+          'role',
+          'useCase',
+          'serverSetup',
+          'aiAgents',
+          'notes',
+          'status',
+          'adminNotes',
+          'source',
+          'submittedAt',
+          'updatedAt'
+        ]) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 180 &&
+          data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.company is string && data.company.size() >= 2 && data.company.size() <= 140 &&
+        data.role is string && isValidRole(data.role) &&
+        data.useCase is string && isValidUseCase(data.useCase) &&
+        data.serverSetup is string && isValidServerSetup(data.serverSetup) &&
+        isValidAiAgents(data.aiAgents) &&
+        data.notes is string && data.notes.size() >= 10 && data.notes.size() <= 2000 &&
+        data.status is string && isValidStatus(data.status) &&
+        data.adminNotes is string && data.adminNotes.size() <= 2000 &&
+        data.source is string && isValidSource(data.source) &&
+        data.submittedAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: AdminProfile
+    function isValidAdminProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 180 &&
+          data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role in ['super_admin', 'admin'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: AdminAuditLog
+    function isValidAdminAuditLog(data) {
+      return data.keys().hasAll(['actorEmail', 'action', 'targetId', 'summary', 'createdAt']) &&
+        data.keys().hasOnly(['actorEmail', 'action', 'targetId', 'summary', 'createdAt']) &&
+        data.actorEmail is string && data.actorEmail.size() >= 5 && data.actorEmail.size() <= 180 &&
+        data.action in [
+          'client_status_updated',
+          'client_notes_updated',
+          'client_deleted',
+          'password_changed',
+          'admin_login',
+          'client_exported'
+        ] &&
+        data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+        data.summary is string && data.summary.size() >= 3 && data.summary.size() <= 400 &&
+        data.createdAt is timestamp;
+    }
+
+    // Collection: /whitelist_requests/{requestId}
+    // PII isolated: Only verified admins can read, list, update, or delete.
+    // Public visitors may only create valid pending submissions with server timestamps.
+    match /whitelist_requests/{requestId} {
+      allow get: if isVerifiedUser() && isValidId(requestId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(requestId) &&
+        isValidWhitelistClient(incoming()) &&
+        incoming().status == 'pending' &&
+        incoming().adminNotes == '' &&
+        incoming().submittedAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (incoming().source in ['landing_inline', 'modal_dialog'] || isAdmin());
+
+      allow update: if isVerifiedUser() &&
+        isValidId(requestId) &&
+        isValidWhitelistClient(incoming()) &&
+        incoming().submittedAt == existing().submittedAt &&
+        incoming().email == existing().email &&
+        incoming().source == existing().source &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['adminNotes', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt'])
+        ) &&
+        isAdmin();
+
+      allow delete: if isVerifiedUser() && isValidId(requestId) && isAdmin();
+    }
+
+    // Collection: /admins/{adminUid}
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isOwnerEmail() &&
+        isValidId(adminUid) &&
+        isValidAdminProfile(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isOwnerEmail() &&
+        isValidId(adminUid) &&
+        isValidAdminProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'updatedAt']);
+
+      allow delete: if isOwnerEmail() && isValidId(adminUid) && adminUid != request.auth.uid;
+    }
+
+    // Collection: /admin_audit/{logId}
+    match /admin_audit/{logId} {
+      allow get: if isVerifiedUser() && isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(logId) &&
+        isValidAdminAuditLog(incoming()) &&
+        incoming().actorEmail == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+
+      allow update, delete: if false;
+    }
+  }
+}

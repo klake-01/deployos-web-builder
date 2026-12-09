@@ -1,0 +1,6 @@
+{
+  "name": "DeployOS",
+  "description": "Simple, Self Hosted, AI Native Deployment & Monitoring platform created by Yassine CHOURAICHI. Unified Web, native Windows Desktop, and 16 tool MCP Server on a single VPS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

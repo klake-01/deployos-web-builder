@@ -1,0 +1,350 @@
+[
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\full-stack-observability-10-dollar-vps-resource-budgeting\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ItemList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "ListItem"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\native-windows-control-center-tauri-v2-rust\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\safe-16-tool-mcp-server-sha256-two-step-confirmation\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\blog\\zero-open-inbound-ports-socketless-traefik-cloudflare-tunnel\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "BlogPosting",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\architecture-overview\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\blue-green-rollbacks\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\defense-in-depth\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\disaster-recovery\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\docker-stack-budgets\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\github-webhooks\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\mcp-16-tool-reference\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\mcp-server-setup\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\overview-positioning\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\postgresql-schema\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\quickstart\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\realtime-sse-sync\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\sha256-safety-protocol\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\web-control-plane\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\windows-desktop\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\docs\\zero-downtime-deployments\\index.html",
+    "types": [
+      "BreadcrumbList",
+      "ListItem",
+      "ListItem",
+      "ListItem",
+      "TechArticle",
+      "Person",
+      "Organization",
+      "ContactPoint",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "file": "docs\\12-reports\\AUDITS\\seo-snapshots\\index.html",
+    "types": [
+      "Organization",
+      "ContactPoint",
+      "Person",
+      "WebSite",
+      "SoftwareApplication",
+      "Person"
+    ],
+    "errors": [],
+    "warnings": []
+  }
+]

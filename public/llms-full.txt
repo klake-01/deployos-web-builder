@@ -1,0 +1,570 @@
+# DeployOS - Complete Technical Documentation & Engineering Corpus
+
+> Canonical Domain: https://deployos.yassinechouraichi.com
+> Summary Index: https://deployos.yassinechouraichi.com/llms.txt
+> Creator: Yassine CHOURAICHI (Creator & Principal Engineer, DeployOS) - https://www.yassinechouraichi.com
+
+## Platform Overview
+
+DeployOS is a self-hosted, AI-native deployment and monitoring platform designed for single-VPS and multi-server production workloads. It combines three synchronized control interfaces (Web Control Plane, native Windows Desktop app built with Tauri v2 & Rust, and a 16-tool Model Context Protocol server) with a hardened 11-service Docker runtime.
+
+### Verified Baseline Metrics
+- 3 Unified Interfaces: Web (16 views), Windows Desktop (12 views), MCP Server & CLI
+- 16 MCP AI Tools: Zod validated across 4 groups with SHA-256 human confirmation
+- 11 Docker Services: Socketless Traefik, Cloudflare Tunnel & ~1.6 vCPU observability
+- 20 Postgres Tables: + 12 JSONB collections & 5 managed user database engines
+
+### Zero-Downtime Deployment Pipeline Stages
+- **QUEUED** (0.2s): Deployment record created in PostgreSQL with commit metadata and build lock. Safety: Production traffic remains pinned to the active healthy container.
+- **CLONING** (1.8s): Shallow Git checkout or local .tar.gz extraction inside an isolated build workspace. Safety: Zero changes to running containers or host network routes.
+- **BUILDING** (18.4s): OCI image built with cached layers; AES-256-GCM env_vars injected at runtime only. Safety: If compilation fails here, pipeline aborts cleanly with zero downtime.
+- **HEALTH_CHECK** (3.1s): Candidate container boots on an internal port and must pass HTTP readiness probes. Safety: Unhealthy candidates are terminated automatically before traffic switch.
+- **SWITCHING** (0.1s): Socketless Traefik v3.6 detects atomic YAML file rename and drains old connections. Safety: Previous 3 images stay cached locally for instant one click rollback.
+- **SUCCESS** (Done): SSE event broadcasts healthy status to Web Dashboard, Desktop App, and MCP clients. Safety: Immutable audit_logs entry written with release SHA and actor ID.
+
+### Defense-in-Depth Security Layers
+- **Layer Layer 01 - Identity & Brute Force Lockout** (scrypt + 5 Fail Lockout + TOTP 2FA): Salted scrypt password derivation paired with automatic 5 attempt lockout and optional RFC 6238 TOTP 2FA.
+- **Layer Layer 02 - Authenticated Secret Storage** (AES-256-GCM Encryption at Rest): All project env_vars and database credentials are encrypted with AES-256-GCM before hitting PostgreSQL.
+- **Layer Layer 03 - Scoped Credential Architecture** (SHA-256 dpos_ Tokens + OS Keyring): API tokens are stored strictly as SHA-256 hashes with project allowlists; Windows Desktop uses Credential Manager.
+- **Layer Layer 04 - Multi Tenant IDOR Isolation** (account_id Enforcement + 404 Masking): Every query scopes strictly by account_id and returns 404 NOT FOUND on mismatch to prevent resource enumeration.
+- **Layer Layer 05 - Socketless Edge & Container Hardening** (Traefik v3.6 YAML Watch + no-new-privileges): Traefik never mounts docker.sock, strips Authorization/Cookie/query strings from logs, and all 11 services enforce no-new-privileges:true.
+- **Layer Layer 06 - Audit Trail & Behavioral WAF** (Append Only audit_logs + CrowdSec): Every deployment and MCP mutation writes to append only audit_logs while CrowdSec blocks abusive traffic at the edge.
+
+---
+
+# Part 1: Technical Documentation Portal (16 Guides)
+
+## [Getting Started] Overview & Positioning
+URL: https://deployos.yassinechouraichi.com/docs/overview-positioning
+Summary: Why DeployOS exists, who it is built for, and how it trades operational bloat for predictability on a single $10 to $20 VPS.
+
+DeployOS is a self hosted, AI native deployment and monitoring platform created by Yassine CHOURAICHI. It is intentionally scoped for solo builders, indie SaaS founders, AI first dev teams, and small agencies who want to ship, inspect, and recover production web apps on their own $10 to $20 VPS without cloud bill shock or enterprise orchestration overhead.
+
+> **Clear Architectural Positioning**: DeployOS is not trying to replace Vercel or Coolify. Instead of sprawling multi cloud abstractions, DeployOS optimizes for one concrete workflow: predictable single VPS deployments, full stack observability inside ~1.6 vCPU / 1.5 GB RAM, and cryptographically guarded AI operations.
+
+### Three Unified Interfaces, One Control Plane
+
+- Web Application (src/): React 19, Vite, and Tailwind CSS control plane offering 16 operational views for deployments, databases, logs, domains, and security.
+- Windows Desktop Control Center (desktop/): Native Tauri v2 + Rust binary (3.86 MiB NSIS / 5.43 MiB MSI) with 12 views, Windows Credential Manager storage, and SQLite WAL offline caching.
+- MCP Server & CLI (server/mcp/): Streamable HTTP (/mcp) and stdio bridge exposing 16 Zod validated tools to Claude Code, Codex, and custom agent loops.
+
+### Verified Engineering Baseline
+
+> **Source Verified v1.0 Test Suite**: All core backend, IDOR isolation, AES-256-GCM encryption, and MCP confirmation flows are verified with 39/39 passing Vitest backend & security tests and 4/4 passing Rust desktop unit tests.
+
+---
+
+## [Getting Started] 3 Step Quickstart
+URL: https://deployos.yassinechouraichi.com/docs/quickstart
+Summary: Go from a fresh Ubuntu or Debian VPS to a hardened, zero open port DeployOS stack connected to Claude Code in under five minutes.
+
+### Host Prerequisites
+
+DeployOS runs cleanly on a single Linux VPS with at least 2 vCPU and 4 GB RAM ($10 to $20/month), Docker Engine 24+, Docker Compose v2, and Node.js 22+ for the initial secret generator script.
+
+### Step 1: Clone & Generate Cryptographic Secrets
+
+File: `terminal`
+```bash
+# Clone repository and bootstrap .env + auto detected DOCKER_GID
+git clone https://github.com/your-org/DepOS.git && cd DepOS
+node scripts/generate-env.mjs --admin-email admin@yourdomain.com
+```
+
+The bootstrap script generates 256 bit master encryption keys for AES-256-GCM env_vars storage, signs JWT/session secrets, configures PostgreSQL credentials, and detects the host DOCKER_GID automatically.
+
+### Step 2: Launch the 11 Service Stack
+
+File: `terminal`
+```bash
+# Boot core control plane, socketless Traefik, observability & CrowdSec
+docker compose up -d --build
+
+# Or enable outbound only Cloudflare Tunnel (zero open inbound ports)
+docker compose --profile tunnel up -d --build
+```
+
+### Step 3: Connect Claude Code or Codex
+
+File: `terminal`
+```bash
+# Register the Streamable HTTP /mcp server with a scoped dpos_ token
+claude mcp add --transport http deployos https://your-domain.com/mcp \
+  --header "Authorization: Bearer dpos_..."
+```
+
+> **Token Scoping Reminder**: Always issue dedicated dpos_ tokens per coding agent with explicit project allowlists. Never attach unrestricted admin credentials to autonomous sessions.
+
+---
+
+## [Getting Started] Architecture Overview
+URL: https://deployos.yassinechouraichi.com/docs/architecture-overview
+Summary: How the Express 4 control plane, PostgreSQL 16 state store, socketless Traefik v3.6 proxy, and observability stack fit together.
+
+DeployOS follows a clean single host modular architecture. Every mutation flows through the Node.js 22 + Express 4 control plane (deployos), persists atomically to PostgreSQL 16 (deployos-db), emits an SSE update to connected browsers and Windows Desktop instances, and reconciles edge traffic by writing static YAML route manifests for socketless Traefik v3.6.
+
+### Control Plane vs. Data Plane
+
+- Control Plane (deployos + deployos-db): Handles authentication, scrypt/TOTP verification, AES-256-GCM secret management, deployment orchestration, and MCP tool execution.
+- Edge & Tunnel (deployos-proxy + cloudflared): Routes HTTPS traffic without mounting docker.sock and optionally removes all open inbound firewall ports.
+- Observability & WAF (prometheus, node-exporter, cadvisor, blackbox, loki, alloy, crowdsec): Provides full metrics, logs, synthetic probes, and behavioral intrusion blocking within ~1.6 vCPU / 1.5 GB RAM.
+
+### Real Time State Synchronization
+
+Rather than polling dozens of endpoints, DeployOS streams deployment transitions, host CPU/RAM telemetry, and pending MCP confirmation requests over Server Sent Events (SSE) on a 3 second cadence. Whether a deployment is triggered from GitHub webhooks, the Web UI, or Claude Code via /mcp, every connected client reflects the exact same state immediately.
+
+---
+
+## [Interfaces] Web Control Plane (16 Views)
+URL: https://deployos.yassinechouraichi.com/docs/web-control-plane
+Summary: A fast React 19 + Vite + Tailwind web interface covering deployments, managed databases, logs, metrics, and MCP approvals.
+
+Located in src/, the DeployOS Web Application provides 16 purpose built operational views designed for fast triage and zero friction deployments from any browser.
+
+### 16 Operational Views
+
+- Overview Dashboard: Live host CPU, RAM, disk, running app health, Cloudflare Tunnel status, and recent audit events.
+- Projects & Deployments: Git webhook status, live build logs, blue green slot indicators, and one click rollback across the last 3 cached images.
+- Managed Databases: Provisioning and backup management for PostgreSQL, MySQL, MariaDB, Redis, and MongoDB.
+- Observability & WAF: Embedded Prometheus metrics, Loki log explorer, Blackbox uptime probes, and CrowdSec block history.
+- MCP Inspector & Approvals: Scoped dpos_ token minting, project allowlists, and real time SHA-256 confirmation queue.
+- Security & Audit: TOTP 2FA enrollment, active session management, and filterable append only audit_logs.
+
+---
+
+## [Interfaces] Windows Desktop (Tauri v2)
+URL: https://deployos.yassinechouraichi.com/docs/windows-desktop
+Summary: A 3.86 MiB native Rust + Tauri v2 control center with OS Credential Manager security and SQLite WAL offline caching.
+
+Built in desktop/ with Tauri v2 and Rust, the Windows Desktop Control Center delivers 12 focused views in a tiny native package: 3.86 MiB NSIS installer or 5.43 MiB MSI package, eliminating the multi hundred megabyte RAM tax of Electron apps.
+
+### Zero Secrets on Disk
+
+> **Windows Credential Manager + SQLite WAL**: Scoped dpos_ bearer tokens are stored exclusively inside Windows Credential Manager via the Rust keyring crate. The local SQLite WAL cache persists non sensitive topology and metrics snapshots for instant offline startup, and zero secrets are ever written to SQLite.
+
+### Verified Native Reliability
+
+Core desktop state transitions, keyring bindings, and SSE reconnection logic are covered by 4/4 passing Rust unit tests. Desktop instances receive live 3 second SSE metric frames and native toast notifications whenever an AI agent requests SHA-256 mutation approval.
+
+---
+
+## [Interfaces] Real Time SSE Sync
+URL: https://deployos.yassinechouraichi.com/docs/realtime-sse-sync
+Summary: Unified 3 second telemetry and event streaming keeping Web, Windows Desktop, and MCP approval queues in lockstep.
+
+DeployOS uses standard HTTP Server Sent Events (SSE) rather than complex WebSocket brokers. SSE works transparently through Cloudflare Tunnel and socketless Traefik v3.6 without custom upgrade headers or sticky session state.
+
+### Streamed Event Channels
+
+File: `sse-frame-example.json`
+```json
+{
+  "event": "host.telemetry",
+  "intervalMs": 3000,
+  "data": {
+    "cpuPercent": 21.9,
+    "ramPercent": 41.1,
+    "diskPercent": 34.6,
+    "runningApps": 4,
+    "tunnel": "connected",
+    "pendingConfirmations": 1
+  }
+}
+```
+
+When a client disconnects temporarily, EventSource automatically resumes with exponential backoff while the Windows Desktop app hydrates from its local SQLite WAL cache until the live stream reconnects.
+
+---
+
+## [AI Native Operations] MCP Server Setup (/mcp)
+URL: https://deployos.yassinechouraichi.com/docs/mcp-server-setup
+Summary: Configure DeployOS Streamable HTTP /mcp or the stdio bridge for Claude Code, Codex, and custom LLM workflows.
+
+The DeployOS MCP server lives inside server/mcp/ and implements the Model Context Protocol over Streamable HTTP (/mcp) as well as a local stdio bridge for CLI first agent runners.
+
+### 1. Mint a Scoped dpos_ Token
+
+Create an API token inside the Web UI or Desktop Control Center. Every token starts with the dpos_ prefix, is hashed via SHA-256 before database storage, and enforces both granular scopes (e.g., projects:read, deployments:write) and an explicit project allowlist.
+
+### 2. Connect Claude Code or Codex
+
+File: `claude-code-setup.sh`
+```bash
+# Streamable HTTP transport (recommended for remote VPS)
+claude mcp add --transport http deployos https://your-domain.com/mcp \
+  --header "Authorization: Bearer dpos_your_scoped_token"
+
+# Optional local stdio bridge
+DEPLOYOS_URL=https://your-domain.com \
+DEPLOYOS_TOKEN=dpos_your_scoped_token \
+node server/mcp/stdio-bridge.mjs
+```
+
+---
+
+## [AI Native Operations] Complete 16 Tool Reference
+URL: https://deployos.yassinechouraichi.com/docs/mcp-16-tool-reference
+Summary: All 16 Zod validated MCP tools organized across Shared, Deploy, Database, and Env/Ops with scopes, risk levels, and confirmation rules.
+
+Every MCP tool validates arguments strictly through Zod schemas before touching Docker, Traefik YAML manifests, or PostgreSQL. Risk classifications clearly separate read only inspection from mutating or destructive operations.
+
+### 16 Tool Operational Matrix
+
+| Tool | Group | Scope | Risk | Confirmation | Summary | Input Schema |
+| --- | --- | --- | --- | --- | --- | --- |
+| `deployos_list_projects` | Shared | `projects:read` | READ | Direct | List all projects within the token allowlist alongside active release SHA and route health. | `{ status?: "running" | "failed" | "stopped", limit?: number }` |
+| `deployos_get_project_status` | Shared | `projects:read` | READ | Direct | Inspect active blue green container slot, health probe status, and last 3 cached images. | `{ projectId: string }` |
+| `deployos_query_logs` | Shared | `logs:read` | READ | Direct | Query structured container and reverse proxy logs from Loki with time window and severity filters. | `{ projectId: string, sinceMinutes?: number, filter?: string }` |
+| `deployos_get_host_metrics` | Shared | `metrics:read` | READ | Direct | Read real time Prometheus host CPU, RAM, disk, network, and CrowdSec WAF block counters. | `{ window?: "5m" | "1h" | "24h" }` |
+| `deployos_deploy_git` | Deploy | `deployments:write` | DEPLOY | Direct | Trigger a zero downtime blue green build from a Git branch, tag, or commit SHA. | `{ projectId: string, ref?: string, forceRebuild?: boolean }` |
+| `deployos_deploy_archive` | Deploy | `deployments:write` | DEPLOY | Direct | Upload and deploy a local .tar.gz source archive directly from Claude Code or Codex. | `{ projectId: string, archivePath: string, dockerfile?: string }` |
+| `deployos_rollback_deployment` | Deploy | `deployments:write` | DEPLOY | SHA-256 Two Step | Atomically switch Traefik YAML routing back to one of the last 3 locally cached healthy images. | `{ projectId: string, targetReleaseId: string, confirmToken?: string }` |
+| `deployos_delete_project` | Deploy | `projects:admin` | DESTRUCTIVE | SHA-256 Two Step | Permanently tear down containers, Traefik YAML routes, and project metadata. | `{ projectId: string, removeVolumes: boolean, confirmToken?: string }` |
+| `deployos_list_databases` | Database | `databases:read` | READ | Direct | List managed PostgreSQL, MySQL, MariaDB, Redis, and MongoDB instances attached to the account. | `{ engine?: "postgres" | "mysql" | "mariadb" | "redis" | "mongodb" }` |
+| `deployos_query_database` | Database | `databases:read` | READ | Direct | Run read only diagnostic SELECT queries inside a restricted transaction with row limits. | `{ databaseId: string, sql: string, maxRows?: number }` |
+| `deployos_mutate_database` | Database | `databases:write` | DESTRUCTIVE | SHA-256 Two Step | Execute schema migrations or DML mutations after cryptographic SHA-256 preview and human approval. | `{ databaseId: string, sql: string, reason: string, confirmToken?: string }` |
+| `deployos_trigger_db_backup` | Database | `databases:write` | WRITE | Direct | Create an on demand point in time logical dump and record its SHA-256 checksum in PostgreSQL. | `{ databaseId: string, label?: string }` |
+| `deployos_list_env_keys` | Env/Ops | `env:read` | SENSITIVE | Direct | Inspect environment variable key names and last rotated timestamps without exposing decrypted values. | `{ projectId: string }` |
+| `deployos_set_env_vars` | Env/Ops | `env:write` | SENSITIVE | SHA-256 Two Step | Upsert AES-256-GCM encrypted runtime secrets and schedule a graceful container reload. | `{ projectId: string, updates: Record<string, string>, confirmToken?: string }` |
+| `deployos_manage_domains` | Env/Ops | `domains:write` | WRITE | SHA-256 Two Step | Bind or update custom domains, TLS resolvers, and Traefik dynamic YAML routing rules. | `{ projectId: string, domains: string[], forceHttps?: boolean, confirmToken?: string }` |
+| `deployos_restart_service` | Env/Ops | `ops:write` | WRITE | Direct | Gracefully restart an application container and stream post restart health check telemetry. | `{ projectId: string, timeoutSeconds?: number }` |
+
+> **Strict Allowlist & IDOR Enforcement**: Even if an AI agent guesses a valid projectId belonging to another account or outside its token allowlist, the MCP router rejects the call with 404 NOT FOUND so unauthorized resources can never be enumerated.
+
+---
+
+## [AI Native Operations] Two Step SHA-256 Safety Protocol
+URL: https://deployos.yassinechouraichi.com/docs/sha256-safety-protocol
+Summary: How mcp_confirmations binds high risk AI tool payloads with SHA-256 digests and a 10 minute TTL before execution.
+
+Giving an AI coding agent raw SSH keys turns a hallucinated flag into a production outage. DeployOS replaces raw shell access with a cryptographic two step human confirmation protocol stored in the mcp_confirmations PostgreSQL table.
+
+### How Cryptographic Binding Works
+
+- Step 1 (Preview Call): Agent calls a high risk tool such as deployos_mutate_database without a confirmToken.
+- Step 2 (Canonical Digest): Server canonicalizes the Zod validated payload and computes sha256(account_id + tool_name + canonical_json).
+- Step 3 (10 Minute TTL Record): Server inserts a pending row into mcp_confirmations with a 10 minute expiration timestamp and returns a preview summary + confirmation ID.
+- Step 4 (Human Verification): Operator inspects the exact SQL or secret diff in the Web Dashboard or Windows Desktop app and clicks Approve.
+- Step 5 (Bound Execution): Agent replays the call with confirmToken. If even a single byte of the payload changed since preview, the SHA-256 digest mismatch aborts execution.
+
+### Protocol Wire Example
+
+File: `mcp-confirmation-response.json`
+```json
+{
+  "status": "CONFIRMATION_REQUIRED",
+  "confirmationId": "cnf_8a1e4d92",
+  "payloadSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4",
+  "expiresInSeconds": 600,
+  "risk": "DESTRUCTIVE",
+  "preview": "ALTER TABLE invoices ADD COLUMN tax_cents INTEGER NOT NULL DEFAULT 0;"
+}
+```
+
+> **Immutable Audit Trail**: Both the preview request and the approved commit are recorded as append only rows in audit_logs, capturing the dpos_ token ID, approving user ID, SHA-256 digest, and execution outcome.
+
+---
+
+## [Core Engine] Zero Downtime Deployments
+URL: https://deployos.yassinechouraichi.com/docs/zero-downtime-deployments
+Summary: Walk through the 6 state deployment pipeline from QUEUED to SUCCESS with guaranteed live traffic isolation on build failures.
+
+DeployOS executes every release through an explicit, observable state machine: QUEUED → CLONING → BUILDING → HEALTH_CHECK → SWITCHING → SUCCESS. Live production traffic is never interrupted during builds or failed startups.
+
+### Three Deployment Sources
+
+- Git Webhooks: Automatic builds triggered by HMAC verified GitHub push events.
+- Prebuilt OCI Images: Pull pinned container tags directly from private or public registries.
+- Local .tar.gz via MCP: Push a local workspace snapshot directly from Claude Code or Codex using deployos_deploy_archive.
+
+### Health Check Gating
+
+Before Traefik learns about a new container, DeployOS starts the candidate container on an internal bridge network and polls its configured readiness endpoint. Only after consecutive 2xx responses does DeployOS write the updated Traefik YAML route file.
+
+---
+
+## [Core Engine] Blue Green Rollbacks
+URL: https://deployos.yassinechouraichi.com/docs/blue-green-rollbacks
+Summary: Instant traffic reversal backed by atomic YAML route swapping and a local cache of the last 3 healthy images.
+
+Every project retains its last 3 verified Docker images locally on the VPS. If a newly deployed release exhibits elevated error rates in Loki or Blackbox probes, rolling back requires zero image rebuilds.
+
+### Atomic Traefik YAML Route Swap
+
+File: `/etc/traefik/dynamic/project-api.yml`
+```yaml
+http:
+  routers:
+    billing-api:
+      rule: "Host(`api.example.com`)"
+      service: billing-api-green
+      entryPoints: ["websecure"]
+  services:
+    billing-api-green:
+      loadBalancer:
+        servers:
+          - url: "http://billing-api-rel-42:8080"
+```
+
+DeployOS writes the rollback manifest to a temporary file and atomically renames it into the read only watch directory mounted by deployos-proxy. Traffic flips back to the known good image in milliseconds.
+
+---
+
+## [Core Engine] GitHub Webhooks
+URL: https://deployos.yassinechouraichi.com/docs/github-webhooks
+Summary: HMAC-SHA256 verified push triggers with branch filtering, delivery logs, and replay protection.
+
+Connect any GitHub repository to trigger automated blue green deployments on push. DeployOS generates a per project webhook secret stored encrypted via AES-256-GCM and validates the X-Hub-Signature-256 header using constant time comparison.
+
+### Delivery Auditing & Deduplication
+
+Every inbound delivery is stored in webhook_deliveries with its X-GitHub-Delivery UUID to prevent duplicate replay builds. Non matching branches are acknowledged with 202 Accepted and logged cleanly without queueing unnecessary builds.
+
+---
+
+## [Platform & Security] Defense in Depth Security
+URL: https://deployos.yassinechouraichi.com/docs/defense-in-depth
+Summary: All 6 security layers protecting credentials, multi tenant boundaries, edge routing, and container isolation.
+
+Self hosting on a public VPS demands secure by default architecture rather than optional hardening guides. DeployOS ships with six interlocking defense layers enabled out of the box.
+
+### The 6 Security Layers
+
+- 1. scrypt salted password hashing + 5 fail brute force lockout + optional TOTP 2FA.
+- 2. AES-256-GCM authenticated encryption for all env_vars and stored secrets.
+- 3. SHA-256 hashed scoped API tokens (dpos_...) + native Windows Credential Manager (keyring).
+- 4. Strict multi tenant account_id IDOR isolation returning 404 NOT FOUND to prevent resource enumeration.
+- 5. Socketless Traefik v3.6 (read only YAML watch, strips Authorization, Cookie, and query strings from access logs) + no-new-privileges:true on all 11 containers.
+- 6. Append only audit_logs in PostgreSQL + CrowdSec behavioral WAF.
+
+> **Why Socketless Traefik Matters**: Mounting /var/run/docker.sock into a public facing reverse proxy gives any proxy compromise root equivalent control over the host. DeployOS completely removes docker.sock from deployos-proxy and drives routing solely via read only YAML files.
+
+---
+
+## [Platform & Security] PostgreSQL Schema (20 Tables)
+URL: https://deployos.yassinechouraichi.com/docs/postgresql-schema
+Summary: Relational data model covering 20 PostgreSQL 16 tables, 12 JSONB collections in records, and 5 managed user database engines.
+
+DeployOS stores all operational state inside a dedicated PostgreSQL 16 instance (deployos-db). The schema combines 20 strongly typed relational tables with 12 flexible JSONB collections inside the records table for extensible metadata and snapshots.
+
+### 20 Core PostgreSQL Tables
+
+Refer to the 20-table PostgreSQL relational schema and JSONB collections documented in this guide.
+
+### 5 Managed User Database Engines
+
+Beyond its internal deployos-db instance, DeployOS provisions and manages isolated user databases across five engines: PostgreSQL, MySQL, MariaDB, Redis, and MongoDB, each bound to internal Docker networks with automated backup checksums.
+
+---
+
+## [Platform & Security] 11 Service Docker Stack & Budgets
+URL: https://deployos.yassinechouraichi.com/docs/docker-stack-budgets
+Summary: Exact CPU and RAM budgets across all 11 containers so full stack observability fits comfortably inside ~1.6 vCPU and 1.5 GB RAM.
+
+DeployOS enforces explicit container resource caps across its 11 service Docker Compose topology. The combined observability and WAF layer (Prometheus, Node Exporter, cAdvisor, Blackbox, Loki, Alloy, and CrowdSec) operates within ~1.6 vCPU and 1.5 GB RAM, leaving generous headroom for production workloads on a $10 to $20 VPS.
+
+### 11 Service Resource & Hardening Matrix
+
+| Service | Runtime | Category | CPU Limit | RAM Limit | Purpose | Hardening |
+| --- | --- | --- | --- | --- | --- | --- |
+| `deployos` | Node.js 22 + Express 4 | Core | 1.00 vCPU | 512 MB | Control plane API, React 19 UI host, SSE broker, and Streamable HTTP /mcp server. | no-new-privileges:true, non root user, scoped Docker GID |
+| `deployos-db` | PostgreSQL 16 Alpine | Core | 0.50 vCPU | 384 MB | Primary state store hosting 20 relational tables and 12 JSONB collections inside records. | Internal bridge network only, no host port published |
+| `deployos-proxy` | Traefik v3.6 (Socketless) | Edge & Tunnel | 0.40 vCPU | 192 MB | Atomic blue green reverse proxy watching read only YAML route definitions. | Zero docker.sock mount, strips Auth/Cookie/query strings |
+| `cloudflared` | Cloudflare Tunnel Daemon | Edge & Tunnel | 0.20 vCPU | 96 MB | Outbound only encrypted tunnel eliminating all open inbound ports on the VPS. | Optional --profile tunnel, read only root filesystem |
+| `prometheus` | Prometheus TSDB | Observability | 0.40 vCPU | 450 MB | 15 second metric scraping and short term retention for host and container telemetry. | Internal network only, bounded storage retention |
+| `node-exporter` | Prometheus Node Exporter | Observability | 0.10 vCPU | 48 MB | Host CPU, RAM, disk I/O, and filesystem usage metrics. | Read only proc/sys mounts, no-new-privileges:true |
+| `cadvisor` | Google cAdvisor | Observability | 0.20 vCPU | 128 MB | Per container CPU, memory, and network bandwidth accounting. | Read only cgroup access, internal scrape endpoint |
+| `blackbox` | Blackbox Exporter | Observability | 0.10 vCPU | 48 MB | Synthetic HTTP/TLS uptime and latency probing for deployed web apps. | no-new-privileges:true, stateless prober |
+| `loki` | Grafana Loki | Observability | 0.35 vCPU | 384 MB | Indexed, label based log aggregation backing the Web UI and deployos_query_logs. | Internal bridge only, structured retention compaction |
+| `alloy` | Grafana Alloy Collector | Observability | 0.25 vCPU | 220 MB | Lightweight container log shipper with PII redaction before Loki ingestion. | no-new-privileges:true, minimal label cardinality |
+| `crowdsec` | CrowdSec Security Engine | Security | 0.20 vCPU | 220 MB | Behavioral WAF and intrusion prevention inspecting Traefik access streams. | Community blocklists, automated bouncer integration |
+
+---
+
+## [Platform & Security] Disaster Recovery & Upgrades
+URL: https://deployos.yassinechouraichi.com/docs/disaster-recovery
+Summary: Backing up the AES-256-GCM master key, PostgreSQL dumps, and performing safe zero surprise control plane upgrades.
+
+Because DeployOS keeps all control plane state in PostgreSQL 16 and encrypted secrets keyed from .env, migrating to a fresh VPS or recovering from host failure takes only two artifacts: your .env master key file and a logical pg_dump backup.
+
+### Snapshot & Restore Procedure
+
+File: `backup-restore.sh`
+```bash
+# Create a compressed PostgreSQL snapshot of deployos-db
+docker compose exec -T deployos-db pg_dump -U deployos -Fc deployos > deployos-$(date +%F).dump
+
+# Upgrade DeployOS control plane safely without interrupting user containers
+git pull origin main
+docker compose up -d --build deployos
+```
+
+> **Planned V2 Offsite Automation**: Automated scheduled uploads to S3, Cloudflare R2, and Backblaze B2 are planned for DeployOS V2. In V1.0, use cron or systemd timers with encrypted restic/rclone targets.
+
+---
+
+# Part 2: Engineering Blog Articles
+
+## Designing a Safe 16 Tool MCP Server with SHA-256 Two Step Confirmation
+URL: https://deployos.yassinechouraichi.com/blog/safe-16-tool-mcp-server-sha256-two-step-confirmation
+Category: AI & MCP | Published: December 2026 | Reading Time: 6 min read
+Author: Yassine CHOURAICHI (Creator & Principal Engineer, DeployOS)
+
+> Why AI coding agents should never hold raw SSH keys, and how DeployOS binds mutating MCP payloads with SHA-256 digests, a 10 minute TTL, and append only audit_logs.
+
+### Why Raw SSH Is the Wrong Interface for AI Agents
+
+Most developers experimenting with AI assisted ops start by handing Claude Code or an autonomous script an SSH key or root Docker access. It works right up until a misunderstood migration flag drops a table or leaks production environment variables into a model transcript.
+
+DeployOS replaces unconstrained shell access with a dedicated Streamable HTTP MCP server (/mcp) exposing exactly 16 Zod validated tools across four groups: Shared, Deploy, Database, and Env/Ops. Every token uses the dpos_ prefix, is stored strictly as a SHA-256 hash, and is restricted to an explicit project allowlist.
+
+### Cryptographic Two Step Confirmation in mcp_confirmations
+
+Read operations like deployos_query_logs or deployos_get_host_metrics execute immediately so agents can diagnose production incidents in seconds. Destructive and sensitive operations, including deployos_mutate_database, deployos_set_env_vars, and deployos_delete_project, never execute on the first call.
+
+Instead, DeployOS canonicalizes the Zod validated arguments, computes a SHA-256 digest bound to the account_id and tool name, and stores a pending record in mcp_confirmations with a strict 10 minute TTL. The operator reviews the exact diff in the Web UI or Windows Desktop Control Center before approving.
+
+File: `server/mcp/confirmation.ts`
+```typescript
+export function computePayloadDigest(
+  accountId: string,
+  toolName: string,
+  canonicalPayload: string
+): string {
+  return createHash('sha256')
+    .update(`${accountId}:${toolName}:${canonicalPayload}`)
+    .digest('hex');
+}
+
+// Replayed calls must match the exact SHA-256 digest within the 10 minute TTL
+if (record.payload_sha256 !== incomingDigest || record.expires_at < now) {
+  throw new McpError('CONFIRMATION_MISMATCH_OR_EXPIRED', 409);
+}
+```
+
+### Append Only audit_logs for Every Mutation
+
+Once a human approves the preview and the agent replays the confirmation token, DeployOS executes the mutation inside the account_id boundary and appends an immutable row to audit_logs. Every entry captures the scoped token fingerprint, approving human identity, SHA-256 digest, and outcome.
+
+> **Verified in CI**: Payload tampering, expired 10 minute TTLs, cross tenant IDOR attempts (404 NOT FOUND), and missing scopes are continuously validated inside DeployOS’s 39/39 Vitest backend & security test suite.
+
+---
+
+## Zero Open Inbound Ports: Socketless Traefik v3.6 + Cloudflare Tunnel
+URL: https://deployos.yassinechouraichi.com/blog/zero-open-inbound-ports-socketless-traefik-cloudflare-tunnel
+Category: Security | Published: November 2026 | Reading Time: 5 min read
+Author: Yassine CHOURAICHI (Creator & Principal Engineer, DeployOS)
+
+> How DeployOS eliminates exposed VPS ports, removes Docker socket mounts from the reverse proxy, and swaps production routes atomically via read only YAML files.
+
+### The Hidden Risk of Mounting docker.sock in Edge Proxies
+
+Traditional self hosted PaaS setups mount /var/run/docker.sock directly into Traefik or Nginx proxy generators so labels can auto configure routes. While convenient, exposing the Docker daemon socket to an internet facing proxy expands your blast radius to full root access on the host.
+
+DeployOS runs Traefik v3.6 completely socketless. The deployos-proxy container never sees docker.sock and runs with no-new-privileges:true alongside all 10 sibling containers.
+
+### Atomic YAML Route Swaps & Header Stripping
+
+When a candidate container passes its HEALTH_CHECK stage, the DeployOS control plane writes a clean Traefik dynamic YAML manifest and atomically renames it into a directory mounted read only into deployos-proxy. Traefik reloads routes with zero dropped connections.
+
+Access logs emitted by Traefik automatically strip Authorization headers, Cookie headers, and URL query strings before Grafana Alloy forwards them to Loki, ensuring bearer tokens and magic links never leak into log storage.
+
+File: `docker-compose.yml (excerpt)`
+```yaml
+deployos-proxy:
+  image: traefik:v3.6
+  security_opt:
+    - no-new-privileges:true
+  volumes:
+    - ./traefik/dynamic:/etc/traefik/dynamic:ro
+  command:
+    - "--providers.file.directory=/etc/traefik/dynamic"
+    - "--providers.file.watch=true"
+    - "--accesslog.fields.headers.names.Authorization=drop"
+    - "--accesslog.fields.headers.names.Cookie=drop"
+```
+
+### Closing Ports 80, 443, and 22 with cloudflared
+
+Booting the stack with docker compose --profile tunnel up -d --build attaches cloudflared to the internal proxy network. All ingress flows over outbound only encrypted tunnels, letting you lock down your VPS firewall to zero open inbound ports while CrowdSec inspects edge traffic for behavioral anomalies.
+
+> **Zero Inbound Attack Surface**: With --profile tunnel active, port scanners probing your VPS IPv4 address receive nothing: no exposed SSH banner, no direct origin IP bypass, and no unauthenticated management port.
+
+---
+
+## Why We Built a 3.86 MiB Native Windows Control Center with Tauri v2 and Rust
+URL: https://deployos.yassinechouraichi.com/blog/native-windows-control-center-tauri-v2-rust
+Category: Desktop & Rust | Published: November 2026 | Reading Time: 5 min read
+Author: Yassine CHOURAICHI (Creator & Principal Engineer, DeployOS)
+
+> Storing dpos_ tokens exclusively in Windows Credential Manager, caching topology in SQLite WAL with zero secrets on disk, and syncing live telemetry over 3 second SSE.
+
+### Why a Dedicated Desktop App Beats 14 Lost Browser Tabs
+
+When an AI agent triggers a database mutation or a deployment enters HEALTH_CHECK, you should not have to hunt through browser tabs to inspect the diff. We built desktop/ in Tauri v2 and Rust to give operators a fast, frameless Windows Control Center with 12 views that stays light enough to run all day.
+
+By compiling native Rust commands and using the system WebView2 runtime, the finished installers weigh just 3.86 MiB (NSIS) and 5.43 MiB (MSI), a fraction of an Electron bundle.
+
+### Windows Credential Manager + Zero Secret SQLite WAL
+
+Desktop developer tools frequently store plaintext tokens inside ~/.config JSON files. DeployOS refuses to write credentials to disk: the Rust backend stores and retrieves dpos_ tokens exclusively via Windows Credential Manager using the keyring crate.
+
+For instant startup and offline inspection, non sensitive project metadata and recent metric frames are cached in a local SQLite database configured in WAL mode. Even if someone copies the SQLite file, zero secrets or env_vars exist inside it.
+
+File: `desktop/src-tauri/src/keyring.rs`
+```rust
+use keyring::Entry;
+
+pub fn store_scoped_token(profile: &str, token: &str) -> Result<(), String> {
+    let entry = Entry::new("deployos-desktop", profile)
+        .map_err(|e| e.to_string())?;
+    entry.set_password(token).map_err(|e| e.to_string())
+}
+```
+
+### 3 Second SSE Synchronization & Native Approvals
+
+The desktop control center subscribes to the exact same 3 second SSE telemetry stream used by the Web Dashboard. Host CPU, RAM, disk, and MCP confirmation badges update live with minimal CPU footprint, backed by 4/4 passing Rust unit tests covering state parsing and storage safety.
+
+---
+
+## Full Stack Observability on a $10 VPS: Resource Budgeting Prometheus, Loki, and CrowdSec
+URL: https://deployos.yassinechouraichi.com/blog/full-stack-observability-10-dollar-vps-resource-budgeting
+Category: Architecture | Published: October 2026 | Reading Time: 4 min read
+Author: Yassine CHOURAICHI (Creator & Principal Engineer, DeployOS)
+
+> How DeployOS fits 11 production Docker services, including Prometheus, Loki, Alloy, cAdvisor, Blackbox, and CrowdSec, inside ~1.6 vCPU and 1.5 GB RAM.
+
+### Solving the Self Hosted Observability Tax
+
+Many self hosted platforms either ship zero observability, leaving you running docker logs over SSH at 2 AM, or bolt on unconfigured telemetry suites that devour 6 GB of RAM before you deploy your first app.
+
+DeployOS treats observability as a budgeted systems engineering problem. Every one of our 11 Docker services ships with explicit CPU and memory caps so Prometheus, Node Exporter, cAdvisor, Blackbox, Loki, Alloy, and CrowdSec stay inside a combined ~1.6 vCPU and 1.5 GB RAM envelope.
+
+### Taming Label Cardinality and Scrape Intervals
+
+The secret to low memory Prometheus and Loki on a $10 to $20 VPS is disciplined label cardinality and sensible scrape intervals. Alloy strips high cardinality request parameters before shipping logs to Loki, while Prometheus scrapes cAdvisor and Node Exporter on tuned 15 second intervals with bounded local TSDB retention.
+
+File: `observability/prometheus.yml`
+```yaml
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'node-exporter'
+    static_configs: [{ targets: ['node-exporter:9100'] }]
+  - job_name: 'cadvisor'
+    static_configs: [{ targets: ['cadvisor:8080'] }]
+  - job_name: 'blackbox-http'
+    metrics_path: /probe
+    params: { module: [http_2xx] }
+```
+
+### Closing the Loop with AI Diagnostics
+
+Because metrics and structured logs live locally inside Prometheus and Loki, both human operators and MCP agents can query them via deployos_get_host_metrics and deployos_query_logs. When latency spikes or a container restarts, your AI coding assistant inspects the exact telemetry window without ever needing SSH access.
+
+> **Predictable VPS Headroom**: On a standard 4 vCPU / 8 GB VPS (~$12 to $20/mo), DeployOS leaves over 60% of host capacity strictly reserved for your production web apps and managed databases.
+
+---

@@ -1,0 +1,27 @@
+# Dependencies & build output
+node_modules
+dist
+server.js
+
+# Local secrets & runtime state
+.env
+.env.local
+.env.*.local
+data/
+
+# Git, IDE, and test artifacts
+.git
+.gitignore
+.playwright-cli
+.aistudio
+.vscode
+.idea
+*.log
+npm-debug.log*
+
+# Windows batch helpers & docs (not required inside runtime image)
+*.bat
+docs/
+README.md
+security_spec.md
+firestore.rules.test.ts

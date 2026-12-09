@@ -1,0 +1,9 @@
+{
+  "tool": "schema_extract",
+  "files": [],
+  "tables": {},
+  "indexes": [],
+  "rls": [],
+  "policies": [],
+  "problems": []
+}

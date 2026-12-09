@@ -1,0 +1,438 @@
+{
+  "root": "C:\\Users\\HP\\Documents\\GitHub\\deployos-web-builder",
+  "file_count": 90,
+  "approx_lines": 15475,
+  "extensions": [
+    [
+      ".tsx",
+      45
+    ],
+    [
+      ".ts",
+      17
+    ],
+    [
+      ".png",
+      7
+    ],
+    [
+      ".json",
+      5
+    ],
+    [
+      ".bat",
+      3
+    ],
+    [
+      ".md",
+      2
+    ],
+    [
+      ".dockerignore",
+      1
+    ],
+    [
+      ".env",
+      1
+    ],
+    [
+      ".example",
+      1
+    ],
+    [
+      ".gitignore",
+      1
+    ],
+    [
+      ".lock",
+      1
+    ],
+    [
+      ".yml",
+      1
+    ],
+    [
+      ".mjs",
+      1
+    ],
+    [
+      ".rules",
+      1
+    ],
+    [
+      ".html",
+      1
+    ],
+    [
+      ".sql",
+      1
+    ],
+    [
+      ".css",
+      1
+    ]
+  ],
+  "manifests": [
+    "package.json"
+  ],
+  "detected_technologies": [
+    "CVA (shadcn-style variants)",
+    "Docker Compose",
+    "ESLint",
+    "ESLint config",
+    "Express",
+    "Firebase",
+    "GSAP",
+    "Motion",
+    "Radix UI",
+    "React",
+    "React Router",
+    "Redis client",
+    "Tailwind CSS",
+    "Tailwind CSS v4 (Vite plugin)",
+    "TypeScript",
+    "TypeScript config",
+    "Vite",
+    "Vite config"
+  ],
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/server/api.test.ts src/server/e2e.test.ts src/utils/whitelist.test.ts src/utils/search.test.ts"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": {
+      "version": "^0.0.2",
+      "dev": false
+    },
+    "@google/genai": {
+      "version": "^2.4.0",
+      "dev": false
+    },
+    "@gsap/react": {
+      "version": "^2.1.2",
+      "dev": false
+    },
+    "@radix-ui/react-accordion": {
+      "version": "^1.3.4",
+      "dev": false
+    },
+    "@radix-ui/react-dialog": {
+      "version": "^1.3.4",
+      "dev": false
+    },
+    "@radix-ui/react-scroll-area": {
+      "version": "^1.4.3",
+      "dev": false
+    },
+    "@radix-ui/react-select": {
+      "version": "^2.4.4",
+      "dev": false
+    },
+    "@radix-ui/react-separator": {
+      "version": "^1.2.3",
+      "dev": false
+    },
+    "@radix-ui/react-slot": {
+      "version": "^1.5.3",
+      "dev": false
+    },
+    "@radix-ui/react-tabs": {
+      "version": "^1.2.4",
+      "dev": false
+    },
+    "@radix-ui/react-tooltip": {
+      "version": "^1.4.4",
+      "dev": false
+    },
+    "@tailwindcss/vite": {
+      "version": "^4.3.3",
+      "dev": false
+    },
+    "@vitejs/plugin-react": {
+      "version": "^6.1.1",
+      "dev": false
+    },
+    "class-variance-authority": {
+      "version": "^0.7.1",
+      "dev": false
+    },
+    "clsx": {
+      "version": "^2.1.1",
+      "dev": false
+    },
+    "cmdk": {
+      "version": "^1.1.1",
+      "dev": false
+    },
+    "dotenv": {
+      "version": "^17.2.3",
+      "dev": false
+    },
+    "eslint": {
+      "version": "^10.16.0",
+      "dev": false
+    },
+    "express": {
+      "version": "^4.21.2",
+      "dev": false
+    },
+    "firebase": {
+      "version": "^13.4.0",
+      "dev": false
+    },
+    "gsap": {
+      "version": "^3.15.1",
+      "dev": false
+    },
+    "ioredis": {
+      "version": "^6.1.1",
+      "dev": false
+    },
+    "lucide-react": {
+      "version": "^0.546.0",
+      "dev": false
+    },
+    "motion": {
+      "version": "^12.23.24",
+      "dev": false
+    },
+    "react": {
+      "version": "^19.0.1",
+      "dev": false
+    },
+    "react-dom": {
+      "version": "^19.0.1",
+      "dev": false
+    },
+    "react-router-dom": {
+      "version": "^7.18.7",
+      "dev": false
+    },
+    "sonner": {
+      "version": "^2.0.8",
+      "dev": false
+    },
+    "tailwind-merge": {
+      "version": "^3.7.3",
+      "dev": false
+    },
+    "vite": {
+      "version": "^8.3.0",
+      "dev": false
+    },
+    "@types/node": {
+      "version": "^22.14.0",
+      "dev": true
+    },
+    "@types/react": {
+      "version": "^19.3.0",
+      "dev": true
+    },
+    "@types/react-dom": {
+      "version": "^19.3.0",
+      "dev": true
+    },
+    "autoprefixer": {
+      "version": "^10.4.21",
+      "dev": true
+    },
+    "esbuild": {
+      "version": "^0.25.0",
+      "dev": true
+    },
+    "tailwindcss": {
+      "version": "^4.3.3",
+      "dev": true
+    },
+    "tsx": {
+      "version": "^4.21.0",
+      "dev": true
+    },
+    "typescript": {
+      "version": "^7.0.2",
+      "dev": true
+    },
+    "@types/express": {
+      "version": "^4.17.21",
+      "dev": true
+    }
+  },
+  "config_files": [
+    {
+      "file": "docker-compose.yml",
+      "meaning": "Docker Compose"
+    },
+    {
+      "file": "eslint.config.mjs",
+      "meaning": "ESLint config"
+    },
+    {
+      "file": "tsconfig.json",
+      "meaning": "TypeScript config"
+    },
+    {
+      "file": "vite.config.ts",
+      "meaning": "Vite config"
+    }
+  ],
+  "test_files": [
+    "firestore.rules.test.ts",
+    "security_spec.md",
+    "src/server/api.test.ts",
+    "src/server/e2e.test.ts",
+    "src/utils/search.test.ts",
+    "src/utils/whitelist.test.ts"
+  ],
+  "markdown_docs": [
+    "README.md",
+    "security_spec.md"
+  ],
+  "env_files": [
+    {
+      "file": ".env",
+      "keys": [
+        "NODE_ENV",
+        "PORT",
+        "APP_URL",
+        "GEMINI_API_KEY",
+        "ADMIN_PASSWORD",
+        "ADMIN_SESSION_SECRET",
+        "REDIS_URL",
+        "REDIS_PORT",
+        "POSTGRES_DB",
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_PORT",
+        "DATABASE_URL",
+        "EMAIL_WEBHOOK_URL",
+        "EMAIL_WEBHOOK_SECRET"
+      ]
+    },
+    {
+      "file": ".env.example",
+      "keys": [
+        "NODE_ENV",
+        "PORT",
+        "APP_URL",
+        "GEMINI_API_KEY",
+        "ADMIN_PASSWORD",
+        "ADMIN_SESSION_SECRET",
+        "REDIS_URL",
+        "REDIS_PORT",
+        "POSTGRES_DB",
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_PORT",
+        "DATABASE_URL",
+        "EMAIL_WEBHOOK_URL",
+        "EMAIL_WEBHOOK_SECRET"
+      ]
+    }
+  ],
+  "large_files": [],
+  "todo_markers": [],
+  "identical_content": [],
+  "same_basename": {
+    ".env": [
+      ".env",
+      ".env.example"
+    ]
+  },
+  "files": [
+    ".dockerignore",
+    ".env",
+    ".env.example",
+    ".gitignore",
+    "README.md",
+    "bun.lock",
+    "docker-compose.yml",
+    "eslint.config.mjs",
+    "firebase-applet-config.json",
+    "firebase-blueprint.json",
+    "firestore.rules",
+    "firestore.rules.test.ts",
+    "index.html",
+    "metadata.json",
+    "package.json",
+    "restart.bat",
+    "security_spec.md",
+    "server.ts",
+    "start.bat",
+    "stop.bat",
+    "tsconfig.json",
+    "vite.config.ts",
+    "docker/postgres/init.sql",
+    "public/assets/aistudio/image_1023242b.png",
+    "public/assets/aistudio/image_143a37fa.png",
+    "public/assets/aistudio/image_2e68fd80.png",
+    "public/assets/aistudio/image_80ae4119.png",
+    "public/assets/aistudio/image_954e0b3b.png",
+    "public/assets/aistudio/image_adea365d.png",
+    "public/assets/aistudio/image_bf4a5d7c.png",
+    "src/App.tsx",
+    "src/index.css",
+    "src/main.tsx",
+    "src/components/admin/AdminAuthGate.tsx",
+    "src/components/admin/AdminClientsView.tsx",
+    "src/components/admin/AdminDashboardView.tsx",
+    "src/components/admin/AdminSettingsView.tsx",
+    "src/components/blog/BlogArticle.tsx",
+    "src/components/blog/BlogIndex.tsx",
+    "src/components/docs/DocsContent.tsx",
+    "src/components/docs/DocsLayout.tsx",
+    "src/components/landing/AiWorkflowSection.tsx",
+    "src/components/landing/AudienceSection.tsx",
+    "src/components/landing/CoreOutcomesSection.tsx",
+    "src/components/landing/HeroSection.tsx",
+    "src/components/landing/PeaceOfMindSection.tsx",
+    "src/components/landing/PositioningSection.tsx",
+    "src/components/landing/QuickstartSection.tsx",
+    "src/components/landing/RoadmapCtaSection.tsx",
+    "src/components/shared/CodeBlock.tsx",
+    "src/components/shared/CommandPalette.tsx",
+    "src/components/shared/CreatorPortfolioCta.tsx",
+    "src/components/shared/DeployOSLogo.tsx",
+    "src/components/shared/Footer.tsx",
+    "src/components/shared/Navbar.tsx",
+    "src/components/shared/ThemeProvider.tsx",
+    "src/components/shared/WhitelistRequestDialog.tsx",
+    "src/components/ui/accordion.tsx",
+    "src/components/ui/badge.tsx",
+    "src/components/ui/button.tsx",
+    "src/components/ui/card.tsx",
+    "src/components/ui/command.tsx",
+    "src/components/ui/dialog.tsx",
+    "src/components/ui/input.tsx",
+    "src/components/ui/scroll-area.tsx",
+    "src/components/ui/select.tsx",
+    "src/components/ui/separator.tsx",
+    "src/components/ui/sheet.tsx",
+    "src/components/ui/table.tsx",
+    "src/components/ui/tabs.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/data/deployos.ts",
+    "src/lib/adminApi.ts",
+    "src/lib/firebase.ts",
+    "src/lib/utils.ts",
+    "src/pages/AdminPage.tsx",
+    "src/pages/BlogPage.tsx",
+    "src/pages/BlogPostPage.tsx",
+    "src/pages/DocsPage.tsx",
+    "src/pages/HomePage.tsx",
+    "src/server/api.test.ts",
+    "src/server/api.ts",
+    "src/server/cache.ts",
+    "src/server/e2e.test.ts",
+    "src/server/store.ts",
+    "src/server/webhook.ts",
+    "src/utils/search.test.ts",
+    "src/utils/search.ts",
+    "src/utils/whitelist.test.ts",
+    "src/utils/whitelist.ts"
+  ]
+}

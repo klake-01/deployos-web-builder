@@ -1,0 +1,47 @@
+# DeployOS Web Platform & Documentation - Robots Policy
+# Canonical Host: https://deployos.yassinechouraichi.com
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+# AI Search & Coding Assistants (Welcome on Public Docs, Blog & Product Overview)
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /my-admin-deployos
+
+Sitemap: https://deployos.yassinechouraichi.com/sitemap.xml
+# LLM Documentation Index: https://deployos.yassinechouraichi.com/llms.txt
+# LLM Full Technical Corpus: https://deployos.yassinechouraichi.com/llms-full.txt

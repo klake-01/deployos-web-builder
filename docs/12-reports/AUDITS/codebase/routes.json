@@ -1,0 +1,50 @@
+{
+  "tool": "route_discovery",
+  "routes": [
+    {
+      "Route": "/AdminPage",
+      "File": "src/pages/AdminPage.tsx",
+      "Kind": "page",
+      "Framework": "Next.js Pages Router",
+      "Rendering": "static (default)",
+      "Metadata": "-",
+      "Notes": ""
+    },
+    {
+      "Route": "/BlogPage",
+      "File": "src/pages/BlogPage.tsx",
+      "Kind": "page",
+      "Framework": "Next.js Pages Router",
+      "Rendering": "static (default)",
+      "Metadata": "-",
+      "Notes": ""
+    },
+    {
+      "Route": "/BlogPostPage",
+      "File": "src/pages/BlogPostPage.tsx",
+      "Kind": "page",
+      "Framework": "Next.js Pages Router",
+      "Rendering": "static (default)",
+      "Metadata": "-",
+      "Notes": ""
+    },
+    {
+      "Route": "/DocsPage",
+      "File": "src/pages/DocsPage.tsx",
+      "Kind": "page",
+      "Framework": "Next.js Pages Router",
+      "Rendering": "static (default)",
+      "Metadata": "-",
+      "Notes": ""
+    },
+    {
+      "Route": "/HomePage",
+      "File": "src/pages/HomePage.tsx",
+      "Kind": "page",
+      "Framework": "Next.js Pages Router",
+      "Rendering": "static (default)",
+      "Metadata": "-",
+      "Notes": ""
+    }
+  ]
+}

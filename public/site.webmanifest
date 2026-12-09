@@ -1,0 +1,17 @@
+{
+  "name": "DeployOS | Simple, Self Hosted, AI Native Deployment & Monitoring",
+  "short_name": "DeployOS",
+  "description": "Self hosted, AI native deployment and monitoring platform created by Yassine CHOURAICHI. Ship, inspect, and recover production apps on your own VPS via Web, Windows Desktop, and a 16 tool MCP server.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

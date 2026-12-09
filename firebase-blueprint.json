@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "WhitelistClient": {
+      "title": "WhitelistClient",
+      "description": "Private whitelist access request submitted by a prospective DeployOS client.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the requester."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Work email address of the requester."
+        },
+        "company": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Company or project name."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Solo Builder",
+            "Indie Founder",
+            "Engineering Lead",
+            "Agency / Studio",
+            "Platform Engineer"
+          ],
+          "description": "Operational role of the requester."
+        },
+        "useCase": {
+          "type": "string",
+          "enum": [
+            "Single VPS Production Apps",
+            "AI Agent Assisted Deployments",
+            "Client Apps & Managed Databases",
+            "Monitoring & Zero Downtime Rollouts"
+          ],
+          "description": "Primary DeployOS deployment use case."
+        },
+        "serverSetup": {
+          "type": "string",
+          "enum": [
+            "Linux VPS ($10 to $20/mo)",
+            "Dedicated Bare Metal Server",
+            "Multiple Client Servers",
+            "Evaluating Setup First"
+          ],
+          "description": "Target infrastructure profile."
+        },
+        "aiAgents": {
+          "type": "array",
+          "description": "Selected AI coding agents (1 to 5 bounded values)."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "description": "Deployment stack notes submitted by the requester."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "waitlisted", "archived"],
+          "description": "Review workflow status managed by admins."
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Internal admin review notes."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["landing_inline", "modal_dialog", "admin_manual"],
+          "description": "Submission surface."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp when the request was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "company",
+        "role",
+        "useCase",
+        "serverSetup",
+        "aiAgents",
+        "notes",
+        "status",
+        "adminNotes",
+        "source",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Authorized DeployOS administrator record for role verification.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable audit trail of admin actions inside /my-admin-deployos.",
+      "type": "object",
+      "properties": {
+        "actorEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "client_status_updated",
+            "client_notes_updated",
+            "client_deleted",
+            "password_changed",
+            "admin_login",
+            "client_exported"
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["actorEmail", "action", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/whitelist_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/WhitelistClient" },
+      "description": "Client whitelist onboarding submissions. Public create with strict schema validation; admin-only read, list, update, and delete."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Verified administrator accounts allowed to access /my-admin-deployos cloud data."
+    },
+    "/admin_audit/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Append-only administrative audit logs."
+    }
+  }
+}
